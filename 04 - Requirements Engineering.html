@@ -1,0 +1,1346 @@
+
+				
+				<html>
+					<head>
+						<meta charset="UTF-8"/>
+						<meta name="viewport" content="width=device-width, initial-scale=1"/>
+						<style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+code.hljs {
+  padding: 3px 5px;
+}
+
+/*
+
+Atom One Light by Daniel Gamage
+Original One Light Syntax theme from https://github.com/atom/one-light-syntax
+
+base:    #fafafa
+mono-1:  #383a42
+mono-2:  #686b77
+mono-3:  #a0a1a7
+hue-1:   #0184bb
+hue-2:   #4078f2
+hue-3:   #a626a4
+hue-4:   #50a14f
+hue-5:   #e45649
+hue-5-2: #c91243
+hue-6:   #986801
+hue-6-2: #c18401
+
+*/
+
+.hljs {
+  color: #383a42;
+  background: #fafafa;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #a0a1a7;
+  font-style: italic;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula {
+  color: #a626a4;
+}
+
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst {
+  color: #e45649;
+}
+
+.hljs-literal {
+  color: #0184bb;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: #50a14f;
+}
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number {
+  color: #986801;
+}
+
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title {
+  color: #4078f2;
+}
+
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #c18401;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.hljs-link {
+  text-decoration: underline;
+}</style>
+						<title>04 - Requirements Engineering</title>
+					</head>
+					<body>
+						<div class="exported-note"><div class="exported-note-title">04 - Requirements Engineering</div>
+
+<style>
+		/* https://necolas.github.io/normalize.css/ */
+		html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}
+		article,aside,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}
+		pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}
+		b,strong{font-weight:bolder}small{font-size:80%}img{border-style:none}
+
+		body {
+			font-size: 15px;
+			color: #32373F;
+			word-wrap: break-word;
+			line-height: 1.6em;
+			background-color: #ffffff;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+			padding-bottom: 0px;
+			padding-top: 0px;
+		}
+		kbd {
+			border: 1px solid rgb(220, 220, 220);
+			box-shadow: inset 0 -1px 0 rgb(220, 220, 220);
+			padding: 2px 4px;
+			border-radius: 3px;
+			background-color: rgb(243, 243, 243);
+		}
+
+		:root {
+			--scrollbar-size: 7px;
+		}
+
+		::-webkit-scrollbar {
+			width: var(--scrollbar-size);
+			height: var(--scrollbar-size);
+		}
+		::-webkit-scrollbar-thumb {
+			border-radius: calc(var(--scrollbar-size) / 2);
+		}
+		::-webkit-scrollbar-corner {
+			background: none;
+		}
+		::-webkit-scrollbar-track {
+			border: none;
+		}
+		::-webkit-scrollbar-thumb {
+			background: rgba(50, 55, 63, 0.54); 
+		}
+		::-webkit-scrollbar-track:hover {
+			background: rgba(0, 0, 0, 0.1); 
+		}
+		::-webkit-scrollbar-thumb:hover {
+			background: rgba(50, 55, 63, 0.63); 
+		}
+
+		
+
+		/* Remove top padding and margin from first child so that top of rendered text is aligned to top of text editor text */
+
+		#rendered-md > h1:first-child,
+		#rendered-md > h2:first-child,
+		#rendered-md > h3:first-child,
+		#rendered-md > h4:first-child,
+		#rendered-md > ul:first-child,
+		#rendered-md > ol:first-child,
+		#rendered-md > table:first-child,
+		#rendered-md > blockquote:first-child,
+		#rendered-md > img:first-child,
+		#rendered-md > p:first-child {
+			margin-top: 0;
+			padding-top: 0;
+		}
+		
+		p, h1, h2, h3, h4, h5, h6, ul, table {
+			margin-top: .6em;
+			margin-bottom: 1.35em;
+
+			/*
+				Adds support for RTL text in the note body. It automatically detects the direction using the content.
+				Issue: https://github.com/laurent22/joplin/issues/3991
+			*/
+			unicode-bidi: plaintext;
+		}
+
+		h1, h2, h3, h4, h5, h6, ul, table {
+			margin-bottom: 0.65em;
+		}
+
+		h1, h2, h3, h4, h5, h6 {
+			line-height: 1.5em;
+		}
+		h1 {
+			font-size: 1.5em;
+			font-weight: bold;
+			border-bottom: 1px solid #dddddd;
+			padding-bottom: .3em;
+		}
+		h2 {
+			font-size: 1.3em;
+			font-weight: bold;
+			padding-bottom: .1em; */
+		}
+		h3 {
+			font-size: 1.1em;
+			font-weight: bold;
+		}
+		h4, h5, h6 {
+			font-size: 1em;
+			font-weight: bold;
+		}
+
+		.exported-note-title {
+			font-size: 2em;
+			font-weight: bold;
+			margin-bottom: 0.8em;
+			line-height: 1.5em;
+			padding-bottom: .35em;
+			border-bottom: 1px solid #dddddd;
+		}
+
+		a {
+			color: #155BDA;
+		}
+		ul, ol {
+			padding-left: 0;
+			margin-left: 1.7em;
+		}
+		li {
+			margin-bottom: .4em;
+		}
+		li p {
+			margin-top: 0.2em;
+			margin-bottom: 0;
+		}
+
+		dt {
+			font-weight: bold;
+			margin-bottom: 0.25em;
+		}
+
+		dd {
+			margin-inline-start: 2.5em;
+			margin-bottom: 0.5em;
+		}
+
+		.resource-icon {
+			display: inline-block;
+			position: relative;
+			top: 0.3em;
+			text-decoration: none;
+			width: 1.2em;
+			height: 1.4em;
+			margin-right: 0.4em;
+			background-color:  #155BDA;
+		}
+    /* These icons are obtained from the wonderful ForkAwesome project by copying the src svgs 
+     * into the css classes below.
+     * svgs are obtained from https://github.com/ForkAwesome/Fork-Awesome/tree/master/src/icons/svg
+     * instead of the svg width, height property you must use a viewbox here, 0 0 1536 1792 is typically the actual size of the icon
+     * each line begins with the pre-amble -webkit-mask: url("data:image/svg+xml;utf8,
+     * and of course finishes with ");
+     * to prevent artifacts it is also necessary to include -webkit-mask-repeat: no-repeat;
+     * on the following line
+     * */
+		.fa-joplin {
+			/* Awesome Font file */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M373.834 128C168.227 128 0 296.223 0 501.834v788.336C0 1495.778 168.227 1664 373.834 1664h788.336c205.608 0 373.83-168.222 373.83-373.83V501.834C1536 296.224 1367.778 128 1162.17 128zm397.222 205.431h417.424a7.132 7.132 0 0 1 7.132 7.133v132.552c0 4.461-3.619 8.073-8.077 8.073h-57.23c-24.168 0-43.768 19.338-44.284 43.374v2.377h-.017v136.191h-.053l-.466 509.375c-5.02 77.667-39.222 149.056-96.324 201.046-60.28 54.834-141.948 85.017-229.962 85.017-12.45 0-25.208-.61-37.907-1.785-92.157-8.682-181.494-48.601-251.662-112.438-71.99-65.517-117.147-150.03-127.164-238-11.226-98.763 23.42-192.783 95.045-257.937 81.99-74.637 198.185-101.768 316.613-75.704 5.574 1.227 9.55 6.282 9.55 11.997v199.52c-.199 2.625-1.481 6.599-8.183 2.896-.663-.365-1.194-.511-1.653-.531-21.987-10.587-45.159-17.57-68.559-19.916-.38-.04-.757-.124-1.138-.163-.537-.048-1.034-.033-1.556-.075-4.13-.354-8.183-.517-12.203-.58-.87-.011-1.771-.127-2.641-.127-.486 0-.951.05-1.437.057-1.464.011-2.886.115-4.33.163-2.76.102-5.497.211-8.182.448-.273.024-.547.07-.835.097-25.509 2.4-47.864 11.104-65.012 25.47-.954.802-1.974 1.53-2.9 2.36a1.34 1.34 0 0 1-.168.146c-23.96 21.8-34.881 53.872-30.726 90.316 4.62 40.737 26.94 81.156 62.841 113.823 35.908 32.67 80.335 52.977 125.113 57.186 35.118 3.36 66.547-3.919 89.899-20.461a97.255 97.255 0 0 0 9.365-7.501c2.925-2.661 5.569-5.5 8.086-8.416.3-.348.672-.673.975-1.024 8.253-9.864 14.222-21.067 17.996-33.148.639-2.034 1.051-4.148 1.564-6.227.381-1.563.81-3.106 1.112-4.693.555-2.784.923-5.632 1.253-8.49.086-.709.183-1.414.237-2.128.492-4.893.693-9.858.55-14.91h.013V521.623c-2.01-22.626-20.78-40.434-43.928-40.434h-57.23a8.071 8.071 0 0 1-8.077-8.073V340.564a7.132 7.132 0 0 1 7.136-7.133z'/></svg>");
+		}
+		.fa-file-image {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-128-448v320H256v-192l192-192 128 128 384-384zm-832-192c-106 0-192-86-192-192s86-192 192-192 192 86 192 192-86 192-192 192z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-pdf {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-514-593c25 20 53 38 84 56 42-5 81-7 117-7 67 0 152 8 177 49 7 10 13 28 2 52-1 1-2 3-3 4v1c-3 18-18 38-71 38-64 0-161-29-245-73-139 15-285 46-392 83-103 176-182 262-242 262-10 0-19-2-28-7l-24-12c-3-1-4-3-6-5-5-5-9-16-6-36 10-46 64-123 188-188 8-5 18-2 23 6 1 1 2 3 2 4 31-51 67-116 107-197 45-90 80-178 104-262-32-109-42-221-24-287 7-25 22-40 42-40h22c15 0 27 5 35 15 12 14 15 36 9 68-1 3-2 6-4 8 1 3 1 5 1 8v30c-1 63-2 123-14 192 35 105 87 190 146 238zm-576 411c30-14 73-57 137-158-75 58-122 124-137 158zm398-920c-10 28-10 76-2 132 3-16 5-31 7-44 2-17 5-31 7-43 1-3 2-5 4-8-1-1-1-3-2-5-1-18-7-29-13-36 0 2-1 3-1 4zm-124 661c88-35 186-63 284-81-10-8-20-15-29-23-49-43-93-103-127-176-19 61-47 126-83 197-15 28-30 56-45 83zm646-16c-5-5-31-24-140-24 49 18 94 28 124 28 9 0 14 0 18-1 0-1-1-2-2-3z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-word {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM233 768v107h70l164 661h159l128-485c5-15 8-30 10-46 1-8 2-16 2-24h4l3 24c3 14 4 30 9 46l128 485h159l164-661h70V768h-300v107h90l-99 438c-4 16-6 33-7 46l-2 21h-4c0-6-2-14-3-21-3-13-5-30-9-46L825 768H711l-144 545c-4 16-5 33-8 46l-4 21h-4l-2-21c-1-13-3-30-7-46l-99-438h90V768H233z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-powerpoint {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-992-234v106h327v-106h-93v-167h137c43 0 82-2 118-15 90-31 146-124 146-233s-54-193-137-228c-38-15-84-19-130-19H416v107h92v555h-92zm353-280H650V882h120c35 0 62 6 83 18 36 21 56 62 56 115 0 56-20 99-62 120-21 10-47 15-78 15z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-excel {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-979-234v106h281v-106h-75l103-161c12-19 18-34 21-34h2c1 4 3 7 5 10 4 8 10 14 17 24l107 161h-76v106h291v-106h-68l-192-273 195-282h67V768H828v107h74l-103 159c-12 19-21 34-21 33h-2c-1-4-3-7-5-10-4-7-9-14-17-23L648 875h76V768H434v107h68l189 272-194 283h-68z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-audio {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM620 850c12 5 20 17 20 30v544c0 13-8 25-20 30-4 1-8 2-12 2-8 0-16-3-23-9l-166-167H288c-18 0-32-14-32-32v-192c0-18 14-32 32-32h131l166-167c10-9 23-12 35-7zm417 689c19 0 37-8 50-24 83-102 129-231 129-363s-46-261-129-363c-22-28-63-32-90-10-28 23-32 63-9 91 65 80 100 178 100 282s-35 202-100 282c-23 28-19 68 9 90 12 10 26 15 40 15zm-211-148c17 0 34-7 47-20 56-60 87-137 87-219s-31-159-87-219c-24-26-65-27-91-3-25 24-27 65-2 91 33 36 52 82 52 131s-19 95-52 131c-25 26-23 67 2 91 13 11 29 17 44 17z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-video {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM768 768c70 0 128 58 128 128v384c0 70-58 128-128 128H384c-70 0-128-58-128-128V896c0-70 58-128 128-128h384zm492 2c12 5 20 17 20 30v576c0 13-8 25-20 30-4 1-8 2-12 2-8 0-17-3-23-9l-265-266v-90l265-266c6-6 15-9 23-9 4 0 8 1 12 2z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-archive {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M640 384V256H512v128h128zm128 128V384H640v128h128zM640 640V512H512v128h128zm128 128V640H640v128h128zm700-388c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H768v128H640V128H128v1536h1280zM781 943c85 287 107 349 107 349 5 17 8 34 8 52 0 111-108 192-256 192s-256-81-256-192c0-18 3-35 8-52 0 0 21-62 120-396V768h128v128h79c29 0 54 19 62 47zm-141 465c71 0 128-29 128-64s-57-64-128-64-128 29-128 64 57 64 128 64z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-code {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM480 768c11-14 31-17 45-6l51 38c14 11 17 31 6 45l-182 243 182 243c11 14 8 34-6 45l-51 38c-14 11-34 8-45-6l-226-301c-8-11-8-27 0-38zm802 301c8 11 8 27 0 38l-226 301c-11 14-31 17-45 6l-51-38c-14-11-17-31-6-45l182-243-182-243c-11-14-8-34 6-45l51-38c14-11 34-8 45 6zm-620 461c-18-3-29-20-26-37l138-831c3-18 20-29 37-26l63 10c18 3 29 20 26 37l-138 831c-3 18-20 29-37 26z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-alt, .fa-file-csv {
+      /* fork-awesome doesn't have csv so we use the text icon */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM384 800c0-18 14-32 32-32h704c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64zm736 224c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704zm0 256c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		blockquote {
+			border-left: 4px solid rgb(220, 220, 220);
+			padding-left: 1.2em;
+			margin-left: 0;
+			opacity: 0.7;
+		}
+
+		.jop-tinymce table,
+		table {
+			text-align: left;
+			border-collapse: collapse;
+			border: 1px solid rgb(220, 220, 220);
+			background-color: #ffffff;
+		}
+
+		.jop-tinymce table td, .jop-tinymce table th,
+		table td, th {
+			text-align: left;
+			padding: .5em 1em .5em 1em;
+			font-size: 15;
+			color: #32373F;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+		}
+
+		.jop-tinymce table td,
+		table td {
+			border: 1px solid rgb(220, 220, 220);
+		}
+
+		.jop-tinymce table th,
+		table th {
+			border: 1px solid rgb(220, 220, 220);
+			border-bottom: 2px solid rgb(220, 220, 220);
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:nth-child(even),
+		table:has(thead) tr:nth-child(even) {
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:hover,
+		table tr:hover {
+			background-color: #e5e5e5;
+		}
+
+		hr {
+			border: none;
+			border-bottom: 2px solid #dddddd;
+		}
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+		
+		.inline-code,
+		.mce-content-body code {
+			border: 1px solid rgb(220, 220, 220);
+			background-color: rgb(243, 243, 243);
+			padding-right: .2em;
+			padding-left: .2em;
+			border-radius: .25em;
+			color: rgb(0,0,0);
+			font-size: .9em;
+		}
+
+		.highlighted-keyword {
+			background-color: #F3B717;
+			color: black;
+		}
+
+		
+	.not-loaded-resource img {
+		width: 1.15em;
+		height: 1.15em;
+		background: white;
+		padding: 2px !important;
+		border-radius: 2px;
+		box-shadow: 0 1px 3px #000000aa;
+	}
+
+	a.not-loaded-resource img {
+		margin-right: .2em;
+	}
+
+	a.not-loaded-resource {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+
+		.md-checkbox input[type=checkbox]:checked {
+			opacity: 0.7;
+		}
+
+		.jop-tinymce ul.joplin-checklist .checked,
+		.md-checkbox .checkbox-label-checked {
+			opacity: 0.5;
+		}
+
+		.exported-note {
+			padding: 1em;
+		}
+
+		.joplin-editable .joplin-source {
+			display: none;
+		}
+
+		mark {
+			background: #F7D26E;
+			color: black;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		.mce-content-body {
+			/* Note: we give a bit more padding at the bottom, to allow scrolling past the end of the document */
+			padding: 5px 10px 10em 0;
+		}
+
+		/*
+		.mce-content-body code {
+			background-color: transparent;
+		}
+		*/
+
+		.mce-content-body [data-mce-selected=inline-boundary] {
+			background-color: transparent;
+		}
+
+		.mce-content-body .joplin-editable {
+			cursor: pointer !important;
+		}
+
+		.mce-content-body.mce-content-readonly {
+			opacity: 0.5;
+		}
+
+		/* We need that to make sure click events have the A has a target */
+		.katex a span {
+			pointer-events: none;
+		}
+
+		.media-player {
+			width: 100%;
+			margin-top: 10px;
+		}
+
+		.media-player.media-pdf {
+			min-height: 35rem;
+			width: 100%;
+			max-width: 1000px;
+			margin: 0;
+			border: 0;
+			display: block;
+		}
+
+		/* Clear the CODE style if the element is within a joplin-editable block */
+		.mce-content-body .joplin-editable code {
+			border: none;
+			background: none;
+			padding: 0;
+			color: inherit;
+			font-size: inherit;
+		}
+
+		/* To make code blocks horizontally scrollable */
+		/* https://github.com/laurent22/joplin/issues/5740 */
+		pre.hljs {
+			overflow-x: auto;
+		}
+
+		.joplin-table-wrapper{
+			overflow-x: auto;
+			overflow-y: hidden;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		@media print {
+			body {
+				height: auto !important;
+			}
+
+			pre {
+				white-space: pre-wrap;
+			}
+
+			.code, .inline-code {
+				border: 1px solid #CBCBCB;
+			}
+
+			#joplin-container-content {
+				/* The height of the content is set dynamically by JavaScript (in updateBodyHeight) to go
+				   around various issues related to scrolling. However when printing we don't want this
+				   fixed size as that would crop the content. So we set it to auto here. "important" is
+				   needed to override the style set by JavaScript at the element-level. */
+				height: auto !important;
+			}
+		}
+	
+
+				.joplin-frontmatter-rendered {
+					margin-bottom: 1em;
+				}
+				.joplin-frontmatter-rendered pre.hljs {
+					margin: 0;
+					border-radius: 0;
+					white-space: pre-wrap;
+					word-break: break-word;
+				}
+				.joplin-frontmatter-marker {
+					margin: 0;
+					border: none;
+					border-top: 2px solid var(--joplin-divider-color, #ccc);
+				}
+			
+
+				/*
+					FOR THE MARKDOWN EDITOR
+				*/
+
+				/* Remove the indentation from the checkboxes at the root of the document
+				   (otherwise they are too far right), but keep it for their children to allow
+				   nested lists. Make sure this value matches the UL margin. */
+
+				li.md-checkbox {
+					list-style-type: none;
+				}
+
+				li.md-checkbox input[type=checkbox] {
+					margin-left: -1.71em;
+					margin-right: 0.7em;
+					position: relative;
+					top: 1px;
+				}
+				
+				ul.joplin-checklist {
+					list-style:none;
+				}
+
+				/*
+					FOR THE RICH TEXT EDITOR
+				*/
+
+				ul.joplin-checklist li::before {
+					content:"\f14a";
+					font-family:"Font Awesome 5 Free";
+					background-size: 16px 16px;
+					pointer-events: all;
+					cursor: pointer;
+					width: 1em;
+					height: 1em;
+					margin-left: -1.3em;
+					position: absolute;
+					color: #32373F;
+				}
+
+				.joplin-checklist li:not(.checked)::before {
+					content:"\f0c8";
+				}
+
+				.fountain {
+					font-family: monospace;
+					line-height: 107%;
+					max-width: 1000px;
+					margin-left: auto;
+					margin-right: auto;
+				}
+
+				.fountain .title-page,
+				.fountain .page {
+					padding: 1em 2em;
+					margin-bottom: 2em;
+				}
+
+				.fountain .title-page {
+					border-bottom: 1px solid #dddddd;
+				}
+
+				@media print {
+					.fountain .title-page,
+					.fountain .page {
+						page-break-after: always;
+					}
+
+					.fountain .title-page {
+						border-bottom: none;
+					}
+				}
+
+				.fountain hr {
+					border: none;
+					border-top: 1px solid #dddddd;
+					margin: 2em 0;
+				}
+
+				.fountain h1,
+				.fountain h2,
+				.fountain h3,
+				.fountain h4,
+				.fountain p {
+					font-weight: normal;
+					line-height: 107%;
+					margin: 1em 0;
+					border: none;
+					font-size: 1em;
+				}
+
+				.fountain .bold {
+					font-weight: bold;
+				}
+
+				.fountain .italic {
+					font-style: italic;
+				}
+
+				.fountain .underline {
+					text-decoration: underline;
+				}
+
+				.fountain .centered {
+					text-align: center;
+				}
+
+				.fountain h2 {
+					text-align: right;
+				}
+
+				.fountain .dialogue p.parenthetical {
+					margin-left: 11%;
+				}
+
+				.fountain .title-page .credit,
+				.fountain .title-page .authors,
+				.fountain .title-page .source {
+					text-align: center;
+				}
+
+				.fountain .title-page h1 {
+					margin-bottom: 1.5em;
+					text-align: center;
+				}
+
+				.fountain .title-page .source {
+					margin-top: 1.5em;
+				}
+
+				.fountain .title-page .notes {
+					text-align: right;
+					margin: 3em 0;
+				}
+
+				.fountain .title-page h1 {
+					margin-bottom: 1.5em;
+					text-align: center;
+				}
+
+				.fountain .dialogue {
+					margin-left: 3em;
+					margin-right: 3em;
+					margin-bottom: 1em;
+				}
+
+				.fountain .dialogue p,
+				.fountain .dialogue h1,
+				.fountain .dialogue h2,
+				.fountain .dialogue h3,
+				.fountain .dialogue h4 {
+					margin: 0;
+				}
+
+				.fountain .dialogue h1,
+				.fountain .dialogue h2,
+				.fountain .dialogue h3,
+				.fountain .dialogue h4 {
+					text-align: center;
+				}
+
+				.abc-notation-block svg {
+					background-color: white;
+				}
+				.joplin-abc-notation-rendered {
+					overflow-x: auto !important;
+					overflow-y: hidden;
+				}
+				@media print {
+					.joplin-abc-notation-rendered {
+						overflow: visible !important;
+					}
+
+					.joplin-abc-notation-rendered svg {
+						max-width: 100% !important;
+						height: auto !important;
+					}
+				}
+			
+.mermaid { width: 640px; }
+pre.mermaid[data-processed=true] { white-space: unset; }
+.mermaid-export-graph {
+					opacity: 0;
+					height: 0;
+					z-index: 1;
+					position: relative;
+				} 
+				.joplin-editable:hover .mermaid-export-graph,
+				.joplin-editable .mermaid-export-graph:has(:focus-visible) {
+					opacity: 1;
+				}
+				.mermaid-export-graph > button:hover {
+					background-color: #CBDAF1 !important;
+				}
+
+				.joplin-youtube-player-rendered {
+					width: 100%;
+					max-width: 100%;
+				}
+				.joplin-youtube-player-rendered iframe {
+					width: 100%;
+					aspect-ratio: 16 / 9;
+				}
+			</style><div id="rendered-md"><p>A system requirement is a characteristic or feature that must be included in an information system to satisfy business requirements and be acceptable to users. System requirements serve as benchmarks to measure the overall acceptability of the finished system. Poor requirements engineering is a leading cause of failed projects.</p>
+<p>Requirements engineering is composed of three main activities:</p>
+<ul>
+<li>Gathering requirements: understanding the problem</li>
+<li>Representing requirements: describing the problem</li>
+<li>Validating and verifying requirements: agreeing upon the problem</li>
+</ul>
+<p>There are 4 types of requirements: Functional requirements describe system behaviour (what the system does). Non-functional requirements describe system qualities and constraints (how well the system does it). Requirements definitions communicate with users, while requirements specifications communicate with engineers.</p>
+<ul>
+<li><strong>Requirements definitions</strong> (User Requirements):
+<ul>
+<li>Describe the system from the user&apos;s perspective.</li>
+<li>Focus on what users need the system to do, not how it will be built.</li>
+<li>Written in business-oriented language that users, managers, and stakeholders can understand.</li>
+<li>Used to confirm that the system will meet organizational and user needs.</li>
+<li>Often serve as the basis for discussions between users and developers.</li>
+<li>Examples:
+<ul>
+<li>The system shall allow customers to place orders online.</li>
+<li>Employees shall be able to view their schedules through a web portal.</li>
+<li>Sales representatives shall receive daily reminders of upcoming customer follow-ups.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Requirements specifications</strong> (System Requirements):
+<ul>
+<li>Describe the system from the engineering or technical perspective.</li>
+<li>Provide detailed instructions for designers, developers, and testers.</li>
+<li>Explain how the requirement will be implemented, measured, or verified.</li>
+<li>More precise and detailed than requirements definitions.</li>
+<li>Used as a blueprint for building and testing the system.</li>
+<li>Examples:
+<ul>
+<li>User authentication shall use multi-factor authentication (MFA).</li>
+<li>Customer data shall be stored in a relational database and backed up every 24 hours.</li>
+<li>The system shall encrypt all transmitted data using industry-standard encryption protocols.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Functional requirements</strong>:
+<ul>
+<li>Define the services, features, and behaviours the system must provide.</li>
+<li>Describe what the system does in response to inputs or events.</li>
+<li>Specify business processes, calculations, data processing, reporting, and user interactions.</li>
+<li>Directly support users&apos; tasks and organizational objectives.</li>
+<li>Usually expressed as actions the system must perform.</li>
+<li>Examples:
+<ul>
+<li>The system shall generate monthly sales reports.</li>
+<li>The inventory system shall update stock levels after each sale.</li>
+<li>The application shall allow users to search for products by name or category.</li>
+<li>The system shall send email notifications when an order is shipped.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Non-functional requirement</strong> (quality attributes):
+<ul>
+<li>Define the constraints and quality characteristics of the system.</li>
+<li>Describe how well the system must perform rather than what it does.</li>
+<li>Often relate to performance, reliability, usability, security, availability, maintainability, and portability.</li>
+<li>Can be critical to system success even when all functional requirements are met.</li>
+<li>Frequently involve measurable targets or standards.</li>
+<li>Examples:
+<ul>
+<li>System response time shall not exceed 4 seconds.</li>
+<li>The system shall support 25 concurrent users.</li>
+<li>The application shall be available 24 hours a day, 7 days a week.</li>
+<li>The system shall operate on both Windows and macOS platforms.</li>
+<li>All customer data shall be protected from unauthorized access.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Three of the most important requirements challenges are:</p>
+<ul>
+<li>Imprecision: due to the use of natural language.
+<ul>
+<li>Natural language is expressive, but it is prone to misinterpretation.</li>
+</ul>
+</li>
+<li>Agreement: getting everyone to agree on the exact meaning of the requirements statements.
+<ul>
+<li>Upon completion of the system, both the systems analyst and the client can agree on whether or not a specific requirement has been met.</li>
+<li>A requirement is consistent if there are no conflicts or contradictions in the description of the system facilities.</li>
+</ul>
+</li>
+<li>Creep: due to social and organizational factors that influence system requirements
+<ul>
+<li>Particularly challenging for projects that follow a traditional waterfall model of the SDLC.</li>
+<li>Agile methods explicitly address changing requirements as part of the project&rsquo;s management structure.</li>
+</ul>
+</li>
+</ul>
+<p>Other supplementary factors that affect the requirements and must be considered:</p>
+<ul>
+<li>Scalability: System&rsquo;s ability to handle increased business volume and transactions in the future.
+<ul>
+<li>Forecasting and planning for future volume for all outputs, inputs, and processes.</li>
+</ul>
+</li>
+<li>Security: A functional requirement and essential consideration for all systems development.
+<ul>
+<li>Security as a system requirement may conflict with other user requirements, such as ease of access and convenience.</li>
+</ul>
+</li>
+<li>Total cost of ownership (TCO): Considering indirect costs of an information system.
+<ul>
+<li>Indirect costs examples: user support, downtime, productivity losses, maintenance, migration (from old systems or to new systems in the future, such as vendor lock-in).</li>
+<li>Indirect costs are not always apparent.</li>
+</ul>
+</li>
+</ul>
+<h1 id="team-based-techniques">Team-Based Techniques</h1>
+<p>The IT department&rsquo;s goal is to deliver the best possible information system, at the lowest possible cost, in the shortest possible time. Greater user involvement usually results in better communication, faster development times, and more satisfied users.</p>
+<p>The traditional model for systems development was an IT department that used structured analysis and consulted users only when their input or approval was needed. Currently, IT managers invite system users to participate actively in various development tasks, while IT staff still retain the central role. The following are examples of team-based approaches:</p>
+<h2 id="joint-application-development-jad">Joint application development (JAD)</h2>
+<p>Users are involved in requirements determination.</p>
+<ul>
+<li>JAD typically focuses only on fact-finding and requirements determination (the end product of JAD is a requirements model)</li>
+<li>A task force of users, managers, and IT professionals works together to gather information, discuss business needs, and define the new system requirements.</li>
+<li>It is not linked to a specific development methodology, so systems developers use JAD whenever group input and interaction are desired.</li>
+<li>The JAD team usually meets over a period of days or weeks to analyze the existing system, obtain user input and expectations, and document user requirements for the new system.</li>
+<li>A JAD group usually has a project leader, who needs strong interpersonal and organizational skills, and one or more members who document and record the results and decisions.</li>
+<li>Participants and roles are: A designated JAD project leader, top managers, managers, users, system analyst, IT staff, and recorder (to document results, work with system analyst to create models and develop CASE tool documentation)</li>
+<li>JAD Advantages:
+<ul>
+<li>Users are more likely to feel a sense of ownership in the results and support for the new system.</li>
+<li>JAD can result in a more accurate statement of system requirements, a better understanding of common goals, and a stronger commitment to the success of the new system.</li>
+</ul>
+</li>
+<li>JAD Disadvantages:
+<ul>
+<li>JAD is more expensive and can be cumbersome if the group is too large relative to the size of the project.</li>
+</ul>
+</li>
+</ul>
+<h2 id="rapid-application-development-rad">Rapid application development (RAD)</h2>
+<p>Users are involved every step of the way.</p>
+<ul>
+<li>Resembles a condensed version of the entire SDLC (the end product of RAD is the new information system).
+<ul>
+<li>RAD methodology is a four-phase life cycle that parallels the traditional SDLC phases.</li>
+</ul>
+</li>
+<li>RAD relies heavily on prototyping and user involvement.
+<ul>
+<li>The RAD process allows users to examine a working model (prototypes) as early as possible, determine if it meets their needs, and suggest necessary changes.
+<ul>
+<li>Prototypes are modified based on user input until the system development is completed.</li>
+<li>The main objective of all RAD approaches is to cut development time and expense by involving users in every phase of systems development, to limit the cost of changes that typically occur in a long, drawn-out development schedule.</li>
+<li>The project team uses CASE tools to build the prototypes and create a continuous stream of documentation.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>RAD Phases and Activities:
+<ul>
+<li>Requirements planning:
+<ul>
+<li>Combines elements of the systems planning and systems analysis phases of the SDLC.</li>
+<li>The requirements planning phase ends when the team agrees on the key issues and obtains management authorization to continue.</li>
+</ul>
+</li>
+<li>User design:
+<ul>
+<li>Users interact with systems analysts and develop models and prototypes that represent all system processes, outputs, and inputs.</li>
+<li>User design is a continuous, interactive process that allows users to understand, modify, and eventually approve a working model of the system that meets their needs.</li>
+</ul>
+</li>
+<li>Construction:
+<ul>
+<li>Focuses on program and application development tasks similar to the SDLC; however, in RAD, users continue to participate and can still suggest changes or improvements as actual screens or reports are developed.</li>
+</ul>
+</li>
+<li>Cutover:
+<ul>
+<li>Resembles the final tasks in the SDLC implementation phase, including data conversion, testing, changeover to the new system, and user training</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>RAD Advantages:
+<ul>
+<li>Systems can be developed more quickly with significant cost savings.</li>
+</ul>
+</li>
+<li>RAD Disadvantages:
+<ul>
+<li>RAD stresses the mechanics of the systems themselves and does not emphasize the company&rsquo;s strategic business needs.
+<ul>
+<li>The risk is that a system might work well in the short term, but the corporate and long-term objectives for the system might not be met.</li>
+</ul>
+</li>
+<li>The accelerated time cycle might allow less time to develop quality, consistency, and design standards.</li>
+</ul>
+</li>
+</ul>
+<h2 id="agile-methods">Agile Methods</h2>
+<p>Attempt to develop a system incrementally by building a series of prototypes and constantly adjusting them to user requirements. As the agile process continues, developers revise, extend, and merge earlier versions into the final product.</p>
+<ul>
+<li>The agile strategy: simple, rapid, flexible, and user-oriented.</li>
+<li>An agile approach emphasizes continuous feedback, and each incremental step is affected by what was learned in the prior steps.</li>
+<li>Agile developers prefer not to use CASE tools; instead, they rely on whiteboard displays and arrangements of movable sticky notes.</li>
+<li><strong>Scrum</strong> is an agile approach.
+<ul>
+<li>Comes from the rugby term, where team members lunge at each other to achieve their objectives.</li>
+<li>Agile team members play specific roles, including colourful designations such as pigs or chickens.</li>
+<li>Roles are based on the old joke about the pig and chicken who discuss a restaurant where ham and eggs are served. The pig declines because that role would require a total commitment, while for the chicken, it would only be a contribution of eggs.</li>
+<li>The pigs include the product owner, the facilitator, and the development team.</li>
+<li>The chickens include users, other stakeholders, and managers.</li>
+<li>Scrum sessions have specific guidelines that emphasize time blocks, interaction, and team-based activities that result in deliverable software.</li>
+<li>An agile team uses a series of scrums to pause the action and allow the players to reset the game plan, which remains in effect until the next scrum.</li>
+</ul>
+</li>
+<li>Agile Methods Advantages:
+<ul>
+<li>Very flexible and efficient in dealing with change.</li>
+<li>Popular because they stress team interaction and reflect a set of community-based values.</li>
+<li>Frequent deliverables constantly validate the project and reduce risk.</li>
+</ul>
+</li>
+<li>Agile Methods Disadvantages:
+<ul>
+<li>Team members need a high level of technical and interpersonal skills.</li>
+<li>A lack of structure and documentation can introduce risk factors, such as blurring of roles and responsibilities, and loss of corporate knowledge.</li>
+<li>The overall project may be subject to significant change in scope as user requirements continue to evolve during the project.</li>
+</ul>
+</li>
+</ul>
+<h1 id="gathering-requirements">Gathering Requirements</h1>
+<p>Gathering requirements is the first step in the requirements engineering process, also known as requirements elicitation or fact-finding. Various techniques are used by system analysts, including interviews, document review, observation, surveys and questionnaires, sampling, and research.</p>
+<p>A system analyst must understand the current system and situation, in order to determine what must be done. Fact-finding starts by asking a series of questions, and each answer should be based on the 5 factors of who, what, where, when, and how:</p>
+<ul>
+<li>What business functions are supported by the current system?</li>
+<li>What strategic objectives and business requirements must be supported by the new system?</li>
+<li>What are the benefits and TCO of the proposed system?</li>
+<li>What transactions will the system process?</li>
+<li>What information do users and managers need from the system?</li>
+<li>Must the new system interface with legacy systems?</li>
+<li>What procedures could be eliminated by business process reengineering?</li>
+<li>What security issues exist?</li>
+<li>What risks are acceptable?</li>
+<li>What budget and timetable constraints will affect systems development?</li>
+</ul>
+<p>The following table contains sample questions to assist in understanding the current system and situation and then shifting focus to understanding the new system and requirements.</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>CURRENT SYSTEM</th>
+<th>PROPOSED SYSTEM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who does it? Why does this person do it?</td>
+<td>Who should do it?</td>
+</tr>
+<tr>
+<td>What is done? Why is it done?</td>
+<td>What should be done?</td>
+</tr>
+<tr>
+<td>Where is it done? Why is it done there?</td>
+<td>Where should it be done?</td>
+</tr>
+<tr>
+<td>When is it done? Why is it done then?</td>
+<td>When should it be done?</td>
+</tr>
+<tr>
+<td>How is it done? Why is it done this way?</td>
+<td>How should it be done?</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="gathering-requirements-through-interviews">Gathering Requirements Through Interviews</h1>
+<p>An interview is a planned meeting during which the analyst obtains information from another person.</p>
+<p>The interview process consists of seven steps:</p>
+<ol>
+<li>Determine the people to interview.
+<ul>
+<li>select the right people to interview and ask them the right questions</li>
+<li>Preliminary investigation involves mainly middle managers or department heads</li>
+<li>During the systems analysis phase, people from all levels of the organization should be interviewed.</li>
+<li>it might be prudent to interview stakeholders that are not members of the organization.</li>
+<li>Must also consider any informal structures that exist in the organization
+<ul>
+<li>Some people have more influence or knowledge than appears on the organization chart.</li>
+<li>Informal structures usually are based on interpersonal relationships and can develop from previous work assignments, physical proximity, unofficial procedures, or personal relationships such as informal gatherings.</li>
+</ul>
+</li>
+<li>Group interviews can save time and provide an opportunity to observe interaction among the participants.
+<ul>
+<li>Potential problems with group interviews:
+<ul>
+<li>One person might dominate the conversation, even when questions are addressed specifically to others.</li>
+<li>The presence of senior managers in an interview might prevent lower-level employees from expressing themselves candidly.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Establish objectives for the interview.
+<ul>
+<li>Establish general areas to be discussed.</li>
+<li>List the facts that should be gathered.</li>
+<li>Objectives of an interview depend on the role of the person being interviewed.</li>
+</ul>
+</li>
+<li>Develop interview questions.
+<ul>
+<li>A standard list of interview questions helps to keep the session on track and avoid unnecessary tangents.</li>
+<li>A standard question list permits a comparison of answers between people who perform the same jobs.</li>
+<li>If an answer to a question leads to another topic that warrants pursuing, that question or topic then should be included in a revised set of questions used to conduct future interviews.
+<ul>
+<li>If the question proves to be extremely important, it may be needed to return to a previous interviewee to query him or her on the topic.</li>
+</ul>
+</li>
+<li>Use several kinds of questions: open-ended, closed-ended, or questions with a range of responses.
+<ul>
+<li>Open-ended questions encourage spontaneous and unstructured responses.</li>
+<li>Closed-ended questions limit or restrict the response.</li>
+<li>Range-of-response questions are closed-ended questions that ask the person to evaluate something by providing limited answers to specific responses or on a numeric scale.</li>
+</ul>
+</li>
+<li>Avoid leading questions that suggest or favour a particular reply.</li>
+</ul>
+</li>
+<li>Prepare for the interview.
+<ul>
+<li>An interview is an important meeting and not just a casual chat.</li>
+<li>Etiquette:
+<ul>
+<li>When the interview is scheduled, suggest a specific day and time and let the interviewee know how long the meeting is expected to last.</li>
+<li>Send an email or place a reminder call the day before the interview.</li>
+<li>Since the interview is an interruption of the other person&rsquo;s routine, it should be limited to no more than one hour.</li>
+<li>Keep department managers informed of meetings with their staff members.</li>
+<li>A list of topics should be sent to an interviewee several days before the meeting, especially when detailed information is needed, so the person can prepare for the interview and minimize the need for a follow-up meeting.</li>
+<li>If there are questions about documents, ask the interviewee to have samples available at the meeting ahead of time.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Conduct the interview.
+<ul>
+<li>Begin with introductions, describe the project, and explain the interview objectives.</li>
+<li>Ask questions in the order in which they were prepared and give the interviewee sufficient time to provide thoughtful answers.</li>
+<li>The analyst&rsquo;s primary responsibility during an interview is to listen carefully to the answers, not just what they would like to hear.</li>
+<li>Use the process of engaged listening to notice any nonverbal communication that takes place.</li>
+<li>After all questions have been asked, summarize the main points covered in the interview and explain the next course of action.</li>
+<li>Summarize the session and seek confirmation from the other person, so the interviewee can respond and provide corrections, if necessary.</li>
+<li>Thank the person and encourage him or her to reach out with any questions or additional comments.</li>
+</ul>
+</li>
+<li>Document the interview.
+<ul>
+<li>Write down a few notes to remember key points after the interview, but avoid writing down everything that is said.</li>
+<li>Use the notes to record the facts immediately so they will not be forgotten</li>
+<li>Record the information quickly; set aside time right after the meeting to record the facts and evaluate the information.</li>
+<li>Portable recorders are effective tools for interviews, but some people are uncomfortable when they are used. Before using a recorder, discuss its use.
+<ul>
+<li>Assure the interviewee that the recording will be erased after its contents are transcribed into note form and that the interview can be stopped at any time at the interviewee&rsquo;s request.</li>
+<li>The recorder can be turned off during the interview, especially if sensitive information is being discussed.</li>
+<li>Each recorded interview potentially takes twice the amount of time (or more), because the analyst must listen to or view the recorded meeting again after conducting the interview itself.</li>
+</ul>
+</li>
+<li>All participants should be aware that what they say is being recorded.</li>
+<li>Send a memo after the meeting:
+<ul>
+<li>Express appreciation for their time and cooperation</li>
+<li>Note the date, time, location, purpose of the interview, and the main points discussed</li>
+<li>Provide the interviewee a written summary and can enable additions or corrections.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Evaluate the interview.
+<ul>
+<li>Identify any possible biases. For example:
+<ul>
+<li>Interviewee who tries to protect his or her own area or function might give incomplete answers or refrain from volunteering information.</li>
+<li>Interviewee with strong opinions about the current or future system might distort the facts.</li>
+<li>Interviewees might answer questions in an attempt to be helpful even though they do not have the necessary experience to provide accurate information.</li>
+</ul>
+</li>
+<li>An unsuccessful interview can be due to:
+<ul>
+<li>The interviewer and the interviewee did not get along well.</li>
+<li>Misunderstanding or personality conflict.</li>
+<li>The interviewee might be afraid that the new system will eliminate or change his or her job.</li>
+<li>The interviewee might give only short or incomplete responses to the open-ended questions.</li>
+</ul>
+</li>
+<li>If an interview is unsuccessful, end the interview.
+<ul>
+<li>The interviewee could be more cooperative later.</li>
+<li>Analyst might find the information required elsewhere.</li>
+<li>If failure to obtain specific information will jeopardize the success of the project, the supervisor should be informed, who can help decide what action to take, such as contacting other supervisors to find someone else with the information, or find other ways to get the required information.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h1 id="gathering-requirements-using-other-techniques">Gathering Requirements Using Other Techniques</h1>
+<ul>
+<li>Document Review
+<ul>
+<li>How the current system is supposed to work.</li>
+<li>Obtain copies of actual forms and operating documents currently in use, and review blank copies of forms, as well as samples of actual completed forms</li>
+<li>If the system uses a software package, review the documentation for that software.</li>
+</ul>
+</li>
+<li>Observation
+<ul>
+<li>Seeing the system in action provides additional perspective and a better understanding of system procedures.</li>
+<li>Allows the analyst to verify information obtained from other sources, such as interviews, and to determine whether procedures really operate as they are described.</li>
+<li>Provides the knowledge needed to test or install future changes.</li>
+<li>Can help build relationships with the users who will work with the new system.</li>
+<li>A primary goal should be to identify the methods of handling situations that are not covered by standard operating procedures.</li>
+<li><strong>Hawthorne Effect</strong>: productivity improves during observation, whether the working conditions were made better or worse. Productivity seems to improve whenever the workers knew they were being observed.
+<ul>
+<li>Observation can and does affect normal operations</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Questionnaires and Surveys
+<ul>
+<li>Anonymous or non-anonymous:
+<ul>
+<li>Does an analyst really need to know who the respondents are to match or correlate information?</li>
+<li>Does the questionnaire include any sensitive or controversial topics? (&ldquo;How well has your supervisor explained the system to you?&rdquo;)</li>
+</ul>
+</li>
+<li>Make sure that questions collect the right data that supports the fact-finding effort.</li>
+<li>Interviews Versus Questionnaires:
+<ul>
+<li>Depends on type of information, time constraints, and expense factors.
+<ul>
+<li>Interviews may be better if very detailed information is required.</li>
+<li>Willingness to put critical or controversial comments in writing vs. talking more freely in person.</li>
+<li>Interviews allow immediate follow-up to seek clarity or more information.</li>
+<li>Questionnaires and surveys are less disruptive; anonymity may encourage candid responses</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Brainstorming
+<ul>
+<li>A small group discussion of a specific problem, opportunity, or issue.</li>
+<li>Encourages new ideas, allows team participation, and enables participants to build on each other&rsquo;s inputs and thoughts.</li>
+<li>Structured brainstorming: each participant speaks when it is his or her turn or passes.</li>
+<li>Unstructured brainstorming: anyone can speak at any time.</li>
+<li>Results are recorded and made part of fact-finding.</li>
+</ul>
+</li>
+<li>Sampling
+<ul>
+<li>Samples are examples of actual documents that are collected; they might include records, reports, operational logs, data entry documents, complaint summaries, work requests, and various types of forms.</li>
+<li>The main objective of a sample is to ensure that it represents the overall population accurately.</li>
+<li>The sample must be large enough to provide a fair representation of the overall data.
+<ul>
+<li>Systematic sampling: ex. select every tenth document for review.</li>
+<li>Stratified sampling: ex. select five customers from each of the four postal codes, or select a certain percentage of transactions from each postal code.</li>
+<li>Random sampling: ex. select any 20 customers at random</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Research
+<ul>
+<li>Note: The Internet is NOT a source for research. Credible content can be found on the internet, including official documentation, professionally produced articles, and user forums, blogs, discussions and other posts by professionals and experts. Google search and AI are not &quot;sources&quot;.</li>
+<li>Site visit: visiting another organization&apos;s site to view their operations, or observing a system in use elsewhere (for example when considering purchasing a system or solution).</li>
+</ul>
+</li>
+</ul>
+<h1 id="gathering-requirements-in-agile-projects">Gathering Requirements in Agile Projects</h1>
+<p>Agile methods are iterative in nature. Requirements are gathered and successively refined. They begin as features, which are then split into smaller user stories, which in turn are refined into scenarios.</p>
+<ul>
+<li>Features (epic): simple, high-level statement of a requirement.
+<ul>
+<li>Have a descriptive name, an estimate of their size in terms of derived requirements or user stories, and a priority.</li>
+<li>Typically provided by the stakeholders through initial interviews with the systems analyst.</li>
+</ul>
+</li>
+<li>User stories: represent more fine-grained requirements.
+<ul>
+<li>A set of user stories forms a feature.</li>
+<li>Have a descriptive name, along with a simple sentence of the form &ldquo;As a [user role], I want [action] so that [goal].&rdquo;
+<ul>
+<li>User roles represent a category of stakeholder</li>
+<li>Actions represent a particular effect</li>
+<li>Goals represent an outcome</li>
+<li>May include an optional condition of satisfaction, which can be used to determine if the requirement is satisfied by the product.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Scenarios: real-world examples of how users will interact with the system.
+<ul>
+<li>Describes a particular set of steps taken or events that will occur while the system is used for a specific function.</li>
+<li>Used to refine the system requirements to better reflect actual usage of the system.</li>
+</ul>
+</li>
+<li>Storyboards: simple graphic organizer that helps systems analysts visualize the status of a project.
+<ul>
+<li>Storyboards can be as rudimentary as a wall with sticky notes.</li>
+</ul>
+</li>
+</ul>
+<h1 id="representing-requirements">Representing Requirements</h1>
+<p>The requirements document is the official statement of what is required of the system by the users. Analysts should document their work according to the following principles:</p>
+<ul>
+<li>Record information as soon as it is obtained.</li>
+<li>Use the simplest recording method possible.</li>
+<li>Record findings in such a way that someone else can understand them.</li>
+<li>Organize documentation so related material is located easily.</li>
+</ul>
+<h2 id="language">Language</h2>
+<p>The vast majority of requirements are represented using unstructured natural language, that is, plain English. Requirements represented as unstructured natural language can be stored in a simple file, in a database that may facilitate searching its contents, or in a spreadsheet.</p>
+<p>Structured natural language can improve representation by using tags, such as index cards and XML format. This may facilitate automated processing of the requirement statements at the expense of user-friendliness.</p>
+<p>Formal techniques include using VDM and Z languages to represent complex requirements. The advantage of this method is providing mathematical consistency; however, it requires knowledge and familiarity with these languages.</p>
+<h2 id="diagrams">Diagrams</h2>
+<p>Diagrams are an excellent choice to represent system requirements to help users, managers, and IT professionals understand the design of a system. Systems analysts use diagramming and fact-finding interactively by building fact-finding results into diagrams, then studying the diagrams to determine whether additional fact-finding is needed. The functional decomposition diagrams, business process diagrams, and data flow diagrams are types of diagrams used to understand system requirements.</p>
+<ul>
+<li>
+<p>A functional decomposition diagram (FDD) is a top-down representation of a function or process. FDD is similar in shape to an organizational chart where business functions break down into lower-level functions and processes.</p>
+</li>
+<li>
+<p>A business process model (BPM) represents one or more business processes. The business process modelling<br/>
+notation (BPMN) syntax is used during requirements engineering. BPMN terminology uses pools and swim lanes to describe the overall process and specific customer paths within the process.</p>
+</li>
+<li>
+<p>FDDs can be used to create data flow diagrams (DFDs) to show how the system stores, processes, and transforms data.</p>
+</li>
+</ul>
+<h2 id="models">Models</h2>
+<ul>
+<li>The Unified Modelling Language (UML): a technique for visualizing and documenting software systems design.
+<ul>
+<li>UML uses object-oriented design.</li>
+<li>SysML is a dialect of UML and has become the standard for Model-Based Systems Engineering (MBSE) applications.</li>
+<li>UML provides various graphical tools, such as use case diagrams and sequence</li>
+<li>diagrams.</li>
+</ul>
+</li>
+<li>Use Case Diagrams: visually represent the interaction between users and the information system.
+<ul>
+<li>A user becomes an actor, with a specific role that describes how he or she interacts with the system.</li>
+</ul>
+</li>
+<li>Sequence Diagram: shows the timing of interactions between objects as they occur.</li>
+</ul>
+<h1 id="validating-and-verifying-requirements">Validating and Verifying Requirements</h1>
+<p>Requirements validation and verification (V&amp;V) is concerned with demonstrating that the requirements define the system that the customer really wants. It is many times more expensive to fix a system later in the SDLC than it is to fix it during requirements engineering. It focuses on answering the following two questions:</p>
+<ul>
+<li>Validation: Are the correct requirements stated?</li>
+<li>Verification: Are the requirements stated correctly?</li>
+</ul>
+<p>To answer these questions, the following requirements attributes should be checked:</p>
+<ul>
+<li>Validity: Does the system provide the functions that best support the customer&rsquo;s needs?</li>
+<li>Consistency: Are there conflicting requirements?</li>
+<li>Completeness: Are all functions required by the customer included?</li>
+<li>Realism: Can the requirements be implemented given available budget and technology?</li>
+<li>Verifiability: Can the requirements be checked?</li>
+<li>Comprehensibility: Is the requirement properly understood?</li>
+<li>Traceability: Is the origin of the requirement clearly stated?</li>
+<li>Adaptability: Can the requirement be changed without a large impact on other requirements?</li>
+</ul>
+<p>To check these, the following techniques can be used:</p>
+<ul>
+<li>Requirements reviews: Systematic manual analysis of the requirements.</li>
+<li>Prototyping: Using an executable model of the system to check the requirements.</li>
+<li>Test-case generation: Developing tests for requirements to check testability.</li>
+<li>Automated consistency analysis: Checking the consistency of structured or formal requirements descriptions.</li>
+</ul>
+<h1 id="tools">Tools</h1>
+<p>Personal information manager (PIM): Any tool that can assist in organizing day-to-day tasks and managing a large amount of information. The examples provided are Microsoft Outlook and note-taking apps such as OneNote.<br/>
+Use anything that meets your needs. Anything from office productivity software such as word processors and spreadsheets to database software.<br/>
+Note: My personal opinion is that you should consider portability of the stored information. I do not endorse any specific software or tools from any vendor or community. I would recommend that you avoid relying on proprietary tools and potential future vendor lock-in. I prefer open formats, such as plain text, Markdown for formatted text, and HTML in extreme cases. Use open formats for data storage, and possibly use open-source tools for better longevity and a better chance of future compatibility. Consider storing diagrams and images in open and free formats, unless there are absolutely no other options available.</p>
+<p><sub class="jop-noMdConv">2026-11-28 v0.1</sub></p>
+</div></div>
+					</body>
+				</html>
+			
