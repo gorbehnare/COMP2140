@@ -9,7 +9,7 @@ Systems Analysis and Project Management
 - [04 - Requirements Engineering](./04%20-%20Requirements%20Engineering.html)
 - [05 - Data and Process Modeling](./05%20-%20Data%20and%20Process%20Modeling.html)
 - [06 - Object Modeling](./06%20-%20Object%20Modeling.html)
-- [07 - Development Strategies](./)
+- [07 - Development Strategies](./07%20-%20Development%20Strategies.html)
 - [08 - User Interface Design](./)
 - [09 - Data Design](./)
 - [10 - System Architecture](./)
