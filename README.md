@@ -11,7 +11,7 @@ Systems Analysis and Project Management
 - [06 - Object Modeling](./06%20-%20Object%20Modeling.html)
 - [07 - Development Strategies](./07%20-%20Development%20Strategies.html)
 - [08 - User Interface Design](./08%20-%20User%20Interface%20Design.html)
-- [09 - Data Design](./)
+- [09 - Data Design](./09%20-%20Data%20Design.html)
 - [10 - System Architecture](./)
 - [11 - Managing Systems Implementation](./)
 - [12 - Managing Systems Support and Security](./)
